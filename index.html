@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>для Славика — 03.12</title>
+<meta name="theme-color" content="#03060d">
+<meta name="description" content="Небольшой подарок: Земля из космоса, Москва, письмо и несколько тёплых слов.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="с днём рождения vabuc">
+<meta property="og:description" content="Земля из космоса, Москва и письмо на ниточке.">
+<meta property="og:image" content="https://petyxpetyxy-lgtm.github.io/vabuc-cosmos/earth.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e8c88e' d='M12 21.2c-.3 0-.6-.1-.8-.3C8.1 18.6 1.4 13.4 1.4 8.2 1.4 5 3.9 2.4 7.1 2.4c1.7 0 3.3.8 4.4 2.1 1.1-1.3 2.7-2.1 4.4-2.1 3.2 0 5.7 2.6 5.7 5.8 0 5.2-6.7 10.4-9.8 12.7-.2.2-.5.3-.8.3z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body class="is-intro">
+
+<div class="bg-blur" aria-hidden="true"></div>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<main class="cinema" aria-label="Земля из космоса">
+  <div class="earth-frame" id="earthFrame">
+    <div class="still" aria-hidden="true"></div>
+    <video id="intro" class="intro-video" src="moon-flight.mp4" poster="moon-poster.jpg" muted playsinline autoplay preload="auto"></video>
+    <div class="earth-vignette" aria-hidden="true"></div>
+
+    <button class="moscow" id="moscow" type="button" aria-label="Москва — открыть поздравление">
+      <span class="m-ping" aria-hidden="true"></span>
+      <span class="m-dot" aria-hidden="true"></span>
+      <span class="m-label">
+        <b>Москва</b>
+        <i>нажми</i>
+      </span>
+    </button>
+  </div>
+</main>
+
+<header class="hud-top">
+  <div class="brand">
+    <span class="brand-date">03 <i>—</i> 12</span>
+    <span class="brand-name">для Славика</span>
+  </div>
+
+  <button class="sound" id="sound" type="button" aria-pressed="true" aria-label="Выключить музыку" title="Музыка">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="sound-label">звук</span>
+  </button>
+</header>
+
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<button class="skip" id="skip" type="button">пропустить <span>→</span></button>
+
+<div class="play-gate" id="playGate" hidden>
+  <button class="play-btn" id="playBtn" type="button" aria-label="Смотреть видео">
+    <span class="play-icon" aria-hidden="true"></span>
+    <span>смотреть</span>
+  </button>
+</div>
+
+<section class="after" id="after" aria-hidden="true">
+  <div class="coords">
+    <span class="coord-line" aria-hidden="true"></span>
+    <p class="coord-label">ночная сторона</p>
+    <p class="coord-value">55.7558° N<br>37.6173° E</p>
+  </div>
+
+  <div class="thread-zone" id="threadZone">
+    <span class="thread-pin" aria-hidden="true"></span>
+    <div class="thread" id="thread">
+      <span class="thread-line" aria-hidden="true"></span>
+      <button class="thread-tag" id="threadTag" type="button" aria-label="Потянуть за ниточку и открыть письмо">
+        <span class="tag-hole" aria-hidden="true"></span>
+        <span class="tag-text">письмо</span>
+        <span class="tag-seal" aria-hidden="true">♡</span>
+      </button>
+    </div>
+    <p class="pull-hint" id="pullHint">потяни за ниточку</p>
+  </div>
+
+  <p class="moscow-hint">нажми на <b>Москву</b></p>
+</section>
+
+<div class="modal" id="videoModal" aria-hidden="true">
+  <div class="modal-bg" data-close-video></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="videoTitle">
+    <button class="modal-close" type="button" data-close-video aria-label="Закрыть">×</button>
+    <div class="modal-head">
+      <p class="kicker">03 · 12 · Москва</p>
+      <h2 id="videoTitle">с днём рождения <em>vabuc</em></h2>
+    </div>
+    <div class="video-shell">
+      <video id="guy" src="guy.mp4" poster="guy-poster.jpg" playsinline controls preload="metadata"></video>
+    </div>
+    <p class="modal-note">смотреть до конца ♡</p>
+  </div>
+</div>
+
+<div class="letter-layer" id="letterLayer" aria-hidden="true">
+  <div class="letter-bg" data-close-letter></div>
+  <article class="letter" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+    <button class="letter-close" type="button" data-close-letter aria-label="Закрыть письмо">×</button>
+
+    <div class="letter-scroll">
+      <div class="letter-head">
+        <span class="letter-date">3 декабря</span>
+        <span class="letter-mark" aria-hidden="true">♡</span>
+      </div>
+
+      <h2 id="letterTitle">Славик,<br><em>с днём рождения</em></h2>
+
+      <div class="letter-body">
+        <p>С твоим появлением я немного поменял мировоззрение.</p>
+        <p>Ты показываешь мне свои достижения — и этим мотивируешь меня.</p>
+        <p>Спасибо тебе за всё.</p>
+      </div>
+
+      <p class="letter-sign">обнимаю ♡</p>
+
+      <div class="letter-foot">
+        <span>03.12 · Москва</span>
+      </div>
+    </div>
+
+    <span class="wax" aria-hidden="true"><i>♡</i></span>
+  </article>
+</div>
+
+<audio id="bgm" src="song.mp3" loop preload="auto"></audio>
+
+<script src="app.js?v=1"></script>
+</body>
+</html>
