@@ -25,9 +25,16 @@
   var pullHint = $('#pullHint');
 
   var ready = false;
-  var musicWanted = true;
+  var musicWanted = false;
   var ducked = false;
+  var videoOpen = false;
   var VOLUME = 0.42;
+
+  function targetVolume() {
+    if (ducked) return 0.18;
+    if (videoOpen) return 0.3;
+    return VOLUME;
+  }
 
   /* ============================================================
      ЗВЁЗДЫ
@@ -128,7 +135,7 @@
   function playMusic() {
     if (!bgm) return;
     musicWanted = true;
-    bgm.volume = ducked ? 0.18 : VOLUME;
+    bgm.volume = targetVolume();
     var p = bgm.play();
     if (p && p.catch) {
       p.catch(function () { updateSoundUI(); });
@@ -138,7 +145,7 @@
 
   function resumeMusic() {
     if (!musicWanted) return;
-    bgm.volume = ducked ? 0.18 : VOLUME;
+    bgm.volume = targetVolume();
     var p = bgm.play();
     if (p && p.catch) p.catch(function () {});
     updateSoundUI();
@@ -170,9 +177,6 @@
     document.addEventListener('keydown', unlockMusic, true);
 
     updateSoundUI();
-    setTimeout(function () {
-      if (musicWanted) playMusic();
-    }, 300);
   }
 
   /* ============================================================
@@ -185,8 +189,9 @@
     if (!modal || modal.classList.contains('open')) return;
     lastFocused = document.activeElement;
 
-    /* под видео убираем фоновую музыку, чтобы не мешала */
-    if (bgm) bgm.pause();
+    /* клик по Москве — доверенный жест: включаем музыку вместе с окном */
+    videoOpen = true;
+    playMusic();
 
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
@@ -216,6 +221,8 @@
       guy.pause();
       try { guy.currentTime = 0; } catch (err) {}
     }
+    videoOpen = false;
+    if (bgm && !bgm.paused) bgm.volume = targetVolume();
     setTimeout(resumeMusic, 350);
     if (lastFocused && lastFocused.focus) lastFocused.focus();
   }
@@ -247,7 +254,7 @@
     letterLayer.setAttribute('aria-hidden', 'false');
 
     ducked = true;
-    if (bgm && !bgm.paused) bgm.volume = 0.18;
+    if (bgm && !bgm.paused) bgm.volume = targetVolume();
 
     setTimeout(function () {
       if (letterClose) letterClose.focus();
@@ -261,7 +268,7 @@
     body.classList.remove('letter-open');
 
     ducked = false;
-    if (bgm && !bgm.paused) bgm.volume = VOLUME;
+    if (bgm && !bgm.paused) bgm.volume = targetVolume();
 
     setTimeout(function () {
       if (threadReturn && threadReturn.focus) threadReturn.focus();
